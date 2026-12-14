@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <div th:insert="links.html"></div>
+</head>
+<body>
+<div th:insert="nav.html"></div>
+
+<div class="container mt-2">
+
+            <form action="/update-ibul" method="post">
+                <input type="hidden" th:value="${ibul.getId()}"
+                name="id">
+                <div class="modal-body">
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>BIN</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <input type="text" class="form-control" name="bin" th:value="${ibul.getBin()}">
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>NAME</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <div class="col-12">
+                                <input type="text" class="form-control" name="name" th:value="${ibul.getName()}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>ADDRESS</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <input type="text" class="form-control" name="address" th:value="${ibul.getAddress()}">
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>CEO</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <input type="text" class="form-control" name="ceo" th:value="${ibul.getCeo()}">
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>BUSINESS TYPE</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <input type="text" class="form-control" name="businessType" th:value="${ibul.getBusinessType()}">
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>YEAR OF FOUNDATION</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <input type="date" class="form-control" name="yearOfFoundation" th:value="${ibul.getYearOfFoundation()}">
+                        </div>
+                    </div>
+                </div>
+                    <button class="btn btn-success">Update Ibul</button>
+            </form>
+
+                <form action="/delete-ibul" method="post">
+                    <input type="hidden" th:value="${ibul.id}" name="id">
+                <button class="btn btn-danger">DELETE</button>
+                </form>
+
+    //добавить сервисный слой. нужно посмотреть видео про "сервисгый слой" 02.11.2026
+    //создать новые модели и подумать как связать таблицы между собой (4 вида связки)
+</div>
+</body>
+</html>

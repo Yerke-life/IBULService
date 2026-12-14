@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <div th:insert="links.html"></div>
+</head>
+<body>
+<div th:insert="nav.html"></div>
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-secondary mt-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+    + ADD IBUL
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="/add-ibul" method="post">
+                <div class="modal-body">
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>BIN</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <input type="text" class="form-control" name="bin">
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>NAME</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <div class="col-12">
+                                <input type="text" class="form-control" name="name">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>ADDRESS</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <input type="text" class="form-control" name="address">
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>CEO</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <input type="text" class="form-control" name="ceo">
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>BUSINESS TYPE</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <input type="text" class="form-control" name="businessType">
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <label>YEAR OF FOUNDATION</label>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <input type="date" class="form-control" name="yearOfFoundation">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-success">Add Ibul</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<table class="table table-striped mt-2">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>BIN</th>
+        <th>NAME</th>
+        <th>ADDRESS</th>
+        <th>CEO</th>
+        <th>BUSINESS TYPE</th>
+        <th>YEA OF FOUNDATION</th>
+        <th style="width: 7%;">DETAILS</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="ib: ${ibuls}">
+        <td th:text="${ib.id}"></td>
+        <td th:text="${ib.bin}"></td>
+        <td th:text="${ib.name}"></td>
+        <td th:text="${ib.address}"></td>
+        <td th:text="${ib.ceo}"></td>
+        <td th:text="${ib.businessType}"></td>
+        <td th:text="${ib.yearOfFoundation}"></td>
+        <td><a class="btn btn-sm btn-secondary" th:href="@{'/details/' + ${ib.id}}">DETAILS</a></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
